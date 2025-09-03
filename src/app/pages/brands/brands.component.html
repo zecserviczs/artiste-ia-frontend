@@ -1,0 +1,185 @@
+<div class="brands-container">
+  <!-- Header Section -->
+  <div class="header-section">
+    <div class="header-content">
+      <h1>
+        <mat-icon class="brands-icon">business</mat-icon>
+        Marques Partenaires
+      </h1>
+      <p>Gérez vos partenariats avec les marques</p>
+    </div>
+    <div class="header-actions">
+      <button mat-raised-button color="primary" (click)="addBrand()">
+        <mat-icon>business</mat-icon>
+        Ajouter une Marque
+      </button>
+    </div>
+  </div>
+
+  <!-- Stats Overview -->
+  <div class="stats-overview">
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <mat-icon class="stat-icon">business</mat-icon>
+          <div class="stat-info">
+            <h3>{{ totalBrands }}</h3>
+            <p>Marques Total</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <mat-icon class="stat-icon">trending_up</mat-icon>
+          <div class="stat-info">
+            <h3>{{ activeBrands }}</h3>
+            <p>Marques Actives</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <mat-icon class="stat-icon">euro</mat-icon>
+          <div class="stat-info">
+            <h3>{{ formatCurrency(totalBudget) }}</h3>
+            <p>Budget Total</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <mat-icon class="stat-icon">campaign</mat-icon>
+          <div class="stat-info">
+            <h3>{{ totalCampaigns }}</h3>
+            <p>Campagnes Total</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Brands Table -->
+  <mat-card class="brands-table-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>table_chart</mat-icon>
+        Liste des Marques
+      </mat-card-title>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <!-- Search and Filters -->
+      <div class="table-controls">
+        <mat-form-field appearance="outline" class="search-field">
+          <mat-label>Rechercher une marque...</mat-label>
+          <input matInput [(ngModel)]="searchTerm" (input)="applyFilter()" placeholder="Nom, industrie ou catégorie">
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+      </div>
+
+      <!-- Brands Table -->
+      <div class="table-container">
+        <table mat-table [dataSource]="filteredDataSource" class="brands-table">
+          
+          <!-- Name Column -->
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>Nom</th>
+            <td mat-cell *matCellDef="let brand">
+              <div class="brand-name">
+                <div class="brand-logo">
+                  <mat-icon>business</mat-icon>
+                </div>
+                <div class="brand-details">
+                  <h4>{{ brand.name }}</h4>
+                  <p>{{ brand.contactEmail }}</p>
+                </div>
+              </div>
+            </td>
+          </ng-container>
+
+          <!-- Industry Column -->
+          <ng-container matColumnDef="industry">
+            <th mat-header-cell *matHeaderCellDef>Industrie</th>
+            <td mat-cell *matCellDef="let brand">
+              <mat-chip class="industry-chip">{{ brand.industry }}</mat-chip>
+            </td>
+          </ng-container>
+
+          <!-- Category Column -->
+          <ng-container matColumnDef="category">
+            <th mat-header-cell *matHeaderCellDef>Catégorie</th>
+            <td mat-cell *matCellDef="let brand">
+              <span class="category-text">{{ brand.category }}</span>
+            </td>
+          </ng-container>
+
+          <!-- Budget Column -->
+          <ng-container matColumnDef="budget">
+            <th mat-header-cell *matHeaderCellDef>Budget</th>
+            <td mat-cell *matCellDef="let brand">
+              <div class="budget-info">
+                <span class="budget-amount">{{ formatCurrency(brand.budget) }}</span>
+                <p class="budget-detail">{{ brand.totalCampaigns }} campagnes</p>
+              </div>
+            </td>
+          </ng-container>
+
+          <!-- Status Column -->
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>Statut</th>
+            <td mat-cell *matCellDef="let brand">
+              <mat-chip [color]="getStatusColor(brand.status)" selected>
+                <mat-icon>{{ getStatusIcon(brand.status) }}</mat-icon>
+                {{ brand.status | titlecase }}
+              </mat-chip>
+            </td>
+          </ng-container>
+
+          <!-- Actions Column -->
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>Actions</th>
+            <td mat-cell *matCellDef="let brand">
+              <button mat-icon-button [matMenuTriggerFor]="brandMenu">
+                <mat-icon>more_vert</mat-icon>
+              </button>
+              <mat-menu #brandMenu="matMenu">
+                <button mat-menu-item (click)="contactBrand(brand)">
+                  <mat-icon>email</mat-icon>
+                  <span>Contacter</span>
+                </button>
+                <button mat-menu-item (click)="editBrand(brand)">
+                  <mat-icon>edit</mat-icon>
+                  <span>Modifier</span>
+                </button>
+                <mat-divider></mat-divider>
+                <button mat-menu-item (click)="deleteBrand(brand)" class="delete-action">
+                  <mat-icon>delete</mat-icon>
+                  <span>Supprimer</span>
+                </button>
+              </mat-menu>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="brand-row"></tr>
+        </table>
+      </div>
+
+      <!-- No Data Message -->
+      <div *ngIf="filteredDataSource.length === 0" class="no-data">
+        <mat-icon>business_off</mat-icon>
+        <h3>Aucune marque trouvée</h3>
+        <p>Essayez de modifier vos critères de recherche</p>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -1,0 +1,205 @@
+.campaigns-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  padding: 24px;
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  border-radius: 16px;
+  color: white;
+  
+  .header-content {
+    h1 {
+      display: flex;
+      align-items: center;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+      
+      .campaigns-icon {
+        font-size: 2.5rem;
+        width: 2.5rem;
+        height: 2.5rem;
+        margin-right: 16px;
+        color: #ffd700;
+      }
+    }
+    
+    p {
+      font-size: 1.1rem;
+      margin: 0;
+      opacity: 0.9;
+    }
+  }
+  
+  .header-actions {
+    button {
+      background-color: rgba(255,255,255,0.2);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.3);
+      
+      &:hover {
+        background-color: rgba(255,255,255,0.3);
+      }
+    }
+  }
+}
+
+.campaigns-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 24px;
+}
+
+.campaign-card {
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  border: none;
+  
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+  }
+  
+  .campaign-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    
+    .campaign-info {
+      flex: 1;
+      
+      h3 {
+        margin: 0 0 4px 0;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #2c3e50;
+      }
+      
+      p {
+        margin: 0;
+        color: #7f8c8d;
+        font-size: 0.9rem;
+      }
+    }
+    
+    .campaign-type {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      
+      mat-icon {
+        color: #4facfe;
+        font-size: 20px;
+        width: 20px;
+        height: 20px;
+      }
+      
+      span {
+        font-size: 0.8rem;
+        color: #7f8c8d;
+        font-weight: 500;
+      }
+    }
+  }
+  
+  .campaign-details {
+    .detail-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 12px;
+      
+      mat-icon {
+        font-size: 18px;
+        width: 18px;
+        height: 18px;
+        margin-right: 8px;
+        color: #4facfe;
+      }
+      
+      span {
+        font-size: 0.9rem;
+        color: #5a6c7d;
+      }
+    }
+    
+    .progress-section {
+      margin-top: 16px;
+      
+      .progress-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 8px;
+        
+        span {
+          font-size: 0.9rem;
+          color: #5a6c7d;
+          font-weight: 500;
+        }
+      }
+    }
+  }
+  
+  mat-card-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    
+    .action-buttons {
+      display: flex;
+      gap: 8px;
+      
+      button {
+        font-size: 0.8rem;
+        text-transform: none;
+      }
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .header-section {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+    
+    .header-content h1 {
+      font-size: 2rem;
+    }
+  }
+  
+  .campaigns-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+// Animations
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.campaign-card {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.campaign-card:nth-child(1) { animation-delay: 0.1s; }
+.campaign-card:nth-child(2) { animation-delay: 0.2s; }
+.campaign-card:nth-child(3) { animation-delay: 0.3s; }

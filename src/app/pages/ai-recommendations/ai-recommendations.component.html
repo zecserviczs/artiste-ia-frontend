@@ -1,0 +1,266 @@
+<div class="ai-recommendations-container">
+  <!-- Header Section -->
+  <div class="header-section">
+    <div class="header-content">
+      <h1>
+        <mat-icon class="ai-icon">psychology</mat-icon>
+        IA & Recommandations
+      </h1>
+      <p>Optimisez les carrières de vos artistes avec l'intelligence artificielle</p>
+    </div>
+    <div class="header-actions">
+      <button mat-raised-button color="primary" (click)="refreshRecommendations()">
+        <mat-icon>refresh</mat-icon>
+        Actualiser
+      </button>
+    </div>
+  </div>
+
+  <!-- AI Recommendations Tabs -->
+  <mat-tab-group [(selectedIndex)]="selectedTab" class="ai-tabs">
+    
+    <!-- Recommandations Générales -->
+    <mat-tab label="Recommandations IA">
+      <div class="tab-content">
+        <div class="recommendations-grid">
+          <mat-card *ngFor="let recommendation of aiRecommendations" class="recommendation-card">
+            <mat-card-header>
+              <div class="recommendation-header">
+                <mat-icon [class]="'recommendation-icon ' + recommendation.type">
+                  {{ getRecommendationIcon(recommendation.type) }}
+                </mat-icon>
+                <div class="recommendation-title">
+                  <h3>{{ recommendation.title }}</h3>
+                  <div class="recommendation-meta">
+                    <mat-chip [color]="getPriorityColor(recommendation.priority)" selected>
+                      {{ recommendation.priority | titlecase }}
+                    </mat-chip>
+                    <span class="confidence">{{ recommendation.confidence }}% confiance</span>
+                  </div>
+                </div>
+              </div>
+            </mat-card-header>
+            
+            <mat-card-content>
+              <p class="recommendation-description">{{ recommendation.description }}</p>
+              
+              <div class="recommendation-details">
+                <div class="detail-item" *ngIf="recommendation.artist">
+                  <mat-icon>person</mat-icon>
+                  <span>{{ recommendation.artist }}</span>
+                </div>
+                <div class="detail-item" *ngIf="recommendation.genre">
+                  <mat-icon>music_note</mat-icon>
+                  <span>{{ recommendation.genre }}</span>
+                </div>
+                <div class="detail-item" *ngIf="recommendation.estimatedValue">
+                  <mat-icon>euro</mat-icon>
+                  <span>{{ formatCurrency(recommendation.estimatedValue) }}</span>
+                </div>
+              </div>
+              
+              <div class="confidence-bar">
+                <mat-progress-bar 
+                  mode="determinate" 
+                  [value]="recommendation.confidence"
+                  [color]="recommendation.confidence > 80 ? 'primary' : 'accent'">
+                </mat-progress-bar>
+              </div>
+              
+              <div class="tags">
+                <mat-chip *ngFor="let tag of recommendation.tags" class="tag-chip">
+                  {{ tag }}
+                </mat-chip>
+              </div>
+            </mat-card-content>
+            
+            <mat-card-actions>
+              <button mat-button color="primary" (click)="applyRecommendation(recommendation)">
+                <mat-icon>check_circle</mat-icon>
+                Appliquer
+              </button>
+              <button mat-button>
+                <mat-icon>info</mat-icon>
+                Détails
+              </button>
+            </mat-card-actions>
+          </mat-card>
+        </div>
+      </div>
+    </mat-tab>
+
+    <!-- Génération de Paroles -->
+    <mat-tab label="Paroles IA">
+      <div class="tab-content">
+        <div class="lyrics-section">
+          <!-- Contrôles de génération -->
+          <mat-card class="generation-controls">
+            <mat-card-header>
+              <mat-card-title>
+                <mat-icon>auto_fix_high</mat-icon>
+                Générateur de Paroles IA
+              </mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="controls-grid">
+                <mat-form-field appearance="outline">
+                  <mat-label>Artiste</mat-label>
+                  <mat-select [(ngModel)]="selectedArtist">
+                    <mat-option *ngFor="let artist of artists" [value]="artist">
+                      {{ artist }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+                
+                <mat-form-field appearance="outline">
+                  <mat-label>Genre</mat-label>
+                  <mat-select [(ngModel)]="selectedGenre">
+                    <mat-option *ngFor="let genre of genres" [value]="genre">
+                      {{ genre }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+                
+                <mat-form-field appearance="outline">
+                  <mat-label>Ambiance</mat-label>
+                  <mat-select [(ngModel)]="selectedMood">
+                    <mat-option *ngFor="let mood of moods" [value]="mood">
+                      {{ mood }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+                
+                <button mat-raised-button color="primary" (click)="generateNewLyrics()" class="generate-btn">
+                  <mat-icon>auto_fix_high</mat-icon>
+                  Générer des Paroles
+                </button>
+              </div>
+            </mat-card-content>
+          </mat-card>
+
+          <!-- Paroles générées -->
+          <div class="generated-lyrics">
+            <mat-card *ngFor="let lyrics of generatedLyrics" class="lyrics-card">
+              <mat-card-header>
+                <div class="lyrics-header">
+                  <div class="lyrics-info">
+                    <h3>{{ lyrics.title }}</h3>
+                    <p>{{ lyrics.artist }} • {{ lyrics.genre }}</p>
+                  </div>
+                  <div class="lyrics-meta">
+                    <mat-chip class="mood-chip">{{ lyrics.mood }}</mat-chip>
+                    <span class="generated-date">{{ lyrics.generatedAt | date:'short' }}</span>
+                  </div>
+                </div>
+              </mat-card-header>
+              
+              <mat-card-content>
+                <div class="lyrics-content">
+                  <div class="verse" *ngFor="let verse of lyrics.verses">
+                    <p>{{ verse }}</p>
+                  </div>
+                  
+                  <div class="chorus">
+                    <h4>Refrain</h4>
+                    <p>{{ lyrics.chorus }}</p>
+                  </div>
+                </div>
+                
+                <div class="themes">
+                  <h4>Thèmes</h4>
+                  <mat-chip *ngFor="let theme of lyrics.themes" class="theme-chip">
+                    {{ theme }}
+                  </mat-chip>
+                </div>
+              </mat-card-content>
+              
+              <mat-card-actions>
+                <button mat-button color="primary">
+                  <mat-icon>edit</mat-icon>
+                  Modifier
+                </button>
+                <button mat-button>
+                  <mat-icon>download</mat-icon>
+                  Exporter
+                </button>
+                <button mat-button>
+                  <mat-icon>share</mat-icon>
+                  Partager
+                </button>
+              </mat-card-actions>
+            </mat-card>
+          </div>
+        </div>
+      </div>
+    </mat-tab>
+
+    <!-- Top Tunes -->
+    <mat-tab label="Top Tunes">
+      <div class="tab-content">
+        <div class="top-tunes-section">
+          <mat-card class="tunes-header">
+            <mat-card-header>
+              <mat-card-title>
+                <mat-icon>trending_up</mat-icon>
+                Top Tunes du Moment
+              </mat-card-title>
+              <mat-card-subtitle>Recommandations basées sur les tendances actuelles</mat-card-subtitle>
+            </mat-card-header>
+          </mat-card>
+
+          <div class="tunes-list">
+            <mat-card *ngFor="let tune of topTunes" class="tune-card">
+              <mat-card-content>
+                <div class="tune-content">
+                  <div class="tune-info">
+                    <h3>{{ tune.title }}</h3>
+                    <p>{{ tune.artist }} • {{ tune.genre }}</p>
+                    <div class="tune-meta">
+                      <span class="popularity">{{ tune.popularity }}% popularité</span>
+                      <span class="release-date">{{ tune.releaseDate | date:'MMM yyyy' }}</span>
+                    </div>
+                  </div>
+                  
+                  <div class="tune-stats">
+                    <div class="trend-indicator">
+                      <mat-icon [style.color]="getTrendColor(tune.trend)">
+                        {{ getTrendIcon(tune.trend) }}
+                      </mat-icon>
+                      <span [style.color]="getTrendColor(tune.trend)">
+                        {{ tune.trend | titlecase }}
+                      </span>
+                    </div>
+                    
+                    <div class="popularity-bar">
+                      <mat-progress-bar 
+                        mode="determinate" 
+                        [value]="tune.popularity"
+                        color="primary">
+                      </mat-progress-bar>
+                    </div>
+                  </div>
+                </div>
+              </mat-card-content>
+              
+              <mat-card-actions>
+                <button mat-button color="primary">
+                  <mat-icon>play_arrow</mat-icon>
+                  Écouter
+                </button>
+                <button mat-button>
+                  <mat-icon>add</mat-icon>
+                  Ajouter à la playlist
+                </button>
+                <button mat-button>
+                  <mat-icon>analytics</mat-icon>
+                  Analyser
+                </button>
+              </mat-card-actions>
+            </mat-card>
+          </div>
+        </div>
+      </div>
+    </mat-tab>
+
+  </mat-tab-group>
+</div>

@@ -1,0 +1,221 @@
+<div class="dashboard-container">
+  <!-- Welcome Section -->
+  <div class="welcome-section">
+    <h1>Bienvenue sur ArtistAI</h1>
+    <p>Votre tableau de bord pour optimiser les carrières de vos artistes avec l'IA</p>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <div class="stat-icon artists">
+            <mat-icon>person</mat-icon>
+          </div>
+          <div class="stat-info">
+            <h3>{{ stats.totalArtists }}</h3>
+            <p>Artistes Actifs</p>
+            <span class="growth positive">+12% ce mois</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <div class="stat-icon brands">
+            <mat-icon>business</mat-icon>
+          </div>
+          <div class="stat-info">
+            <h3>{{ stats.totalBrands }}</h3>
+            <p>Marques Partenaires</p>
+            <span class="growth positive">+8% ce mois</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <div class="stat-icon campaigns">
+            <mat-icon>campaign</mat-icon>
+          </div>
+          <div class="stat-info">
+            <h3>{{ stats.activeCampaigns }}</h3>
+            <p>Campagnes Actives</p>
+            <span class="growth positive">+3 nouvelles</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <div class="stat-icon revenue">
+            <mat-icon>euro</mat-icon>
+          </div>
+          <div class="stat-info">
+            <h3>{{ formatCurrency(stats.totalRevenue) }}</h3>
+            <p>Revenus Totaux</p>
+            <span class="growth positive">+{{ stats.monthlyGrowth }}%</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Main Content Grid -->
+  <div class="main-grid">
+    <!-- AI Recommendations Card -->
+    <mat-card class="ai-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon class="ai-icon">psychology</mat-icon>
+          Recommandations IA
+        </mat-card-title>
+        <mat-card-subtitle>{{ stats.aiRecommendations }} nouvelles opportunités</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="ai-recommendations">
+          <div class="recommendation-item">
+            <mat-icon>trending_up</mat-icon>
+            <div class="recommendation-content">
+              <h4>Nouvelle tendance détectée</h4>
+              <p>Le genre "Indie Pop" connaît une croissance de 25% cette semaine</p>
+            </div>
+          </div>
+          <div class="recommendation-item">
+            <mat-icon>campaign</mat-icon>
+            <div class="recommendation-content">
+              <h4>Marque compatible identifiée</h4>
+              <p>Spotify recherche des artistes pour une campagne de 3 mois</p>
+            </div>
+          </div>
+          <div class="recommendation-item">
+            <mat-icon>music_note</mat-icon>
+            <div class="recommendation-content">
+              <h4>Paroles suggérées</h4>
+              <p>5 nouvelles paroles générées pour "Alex Rivera"</p>
+            </div>
+          </div>
+        </div>
+        <button mat-raised-button color="primary" routerLink="/ai-recommendations" class="view-all-btn">
+          Voir toutes les recommandations
+        </button>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Recent Activity -->
+    <mat-card class="activity-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>history</mat-icon>
+          Activité Récente
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <mat-list>
+          <mat-list-item *ngFor="let activity of recentActivities" class="activity-item">
+            <mat-icon matListItemIcon [style.color]="getStatusColor(activity.status)">
+              {{ getStatusIcon(activity.status) }}
+            </mat-icon>
+            <div matListItemTitle class="activity-title">{{ activity.title }}</div>
+            <div matListItemLine class="activity-description">{{ activity.description }}</div>
+            <div matListItemMeta class="activity-time">{{ getTimeAgo(activity.timestamp) }}</div>
+          </mat-list-item>
+        </mat-list>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Top Performing Artists -->
+    <mat-card class="artists-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>star</mat-icon>
+          Artistes Top Performers
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="artists-list">
+          <div *ngFor="let artist of topPerformingArtists" class="artist-item">
+            <div class="artist-info">
+              <h4>{{ artist.name }}</h4>
+              <p>{{ formatNumber(artist.followers) }} followers</p>
+            </div>
+            <div class="artist-stats">
+              <div class="stat">
+                <span class="stat-label">Engagement</span>
+                <span class="stat-value">{{ artist.engagement }}%</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Revenus</span>
+                <span class="stat-value">{{ formatCurrency(artist.revenue) }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Upcoming Campaigns -->
+    <mat-card class="campaigns-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>schedule</mat-icon>
+          Campagnes à Venir
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="campaigns-list">
+          <div *ngFor="let campaign of upcomingCampaigns" class="campaign-item">
+            <div class="campaign-info">
+              <h4>{{ campaign.brand }}</h4>
+              <p>Avec {{ campaign.artist }}</p>
+              <span class="campaign-date">{{ campaign.startDate }}</span>
+            </div>
+            <div class="campaign-budget">
+              <span class="budget-amount">{{ formatCurrency(campaign.budget) }}</span>
+            </div>
+          </div>
+        </div>
+        <button mat-stroked-button color="primary" routerLink="/campaigns" class="view-all-btn">
+          Voir toutes les campagnes
+        </button>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Quick Actions -->
+  <mat-card class="quick-actions-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>flash_on</mat-icon>
+        Actions Rapides
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="quick-actions">
+        <button mat-raised-button color="primary" routerLink="/artists">
+          <mat-icon>person_add</mat-icon>
+          Ajouter un Artiste
+        </button>
+        <button mat-raised-button color="accent" routerLink="/brands">
+          <mat-icon>business</mat-icon>
+          Nouvelle Marque
+        </button>
+        <button mat-raised-button color="warn" routerLink="/ai-recommendations">
+          <mat-icon>psychology</mat-icon>
+          IA Recommandations
+        </button>
+        <button mat-stroked-button routerLink="/analytics">
+          <mat-icon>analytics</mat-icon>
+          Voir Analytics
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

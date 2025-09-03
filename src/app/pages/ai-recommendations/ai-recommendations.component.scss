@@ -1,0 +1,445 @@
+.ai-recommendations-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  padding: 24px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 16px;
+  color: white;
+  
+  .header-content {
+    h1 {
+      display: flex;
+      align-items: center;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+      
+      .ai-icon {
+        font-size: 2.5rem;
+        width: 2.5rem;
+        height: 2.5rem;
+        margin-right: 16px;
+        color: #ffd700;
+      }
+    }
+    
+    p {
+      font-size: 1.1rem;
+      margin: 0;
+      opacity: 0.9;
+    }
+  }
+  
+  .header-actions {
+    button {
+      background-color: rgba(255,255,255,0.2);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.3);
+      
+      &:hover {
+        background-color: rgba(255,255,255,0.3);
+      }
+    }
+  }
+}
+
+.ai-tabs {
+  .mat-mdc-tab-group {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  
+  .tab-content {
+    padding: 24px;
+  }
+}
+
+.recommendations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 24px;
+}
+
+.recommendation-card {
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  border: none;
+  
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+  }
+  
+  .recommendation-header {
+    display: flex;
+    align-items: flex-start;
+    
+    .recommendation-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 16px;
+      
+      mat-icon {
+        font-size: 24px;
+        width: 24px;
+        height: 24px;
+        color: white;
+      }
+      
+      &.brand {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      }
+      
+      &.lyrics {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      }
+      
+      &.trend {
+        background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+      }
+      
+      &.collaboration {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+    }
+    
+    .recommendation-title {
+      flex: 1;
+      
+      h3 {
+        margin: 0 0 8px 0;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #2c3e50;
+      }
+      
+      .recommendation-meta {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        
+        .confidence {
+          font-size: 0.9rem;
+          color: #7f8c8d;
+          font-weight: 500;
+        }
+      }
+    }
+  }
+  
+  .recommendation-description {
+    color: #5a6c7d;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  
+  .recommendation-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 16px;
+    
+    .detail-item {
+      display: flex;
+      align-items: center;
+      font-size: 0.9rem;
+      color: #7f8c8d;
+      
+      mat-icon {
+        font-size: 18px;
+        width: 18px;
+        height: 18px;
+        margin-right: 6px;
+        color: #667eea;
+      }
+    }
+  }
+  
+  .confidence-bar {
+    margin-bottom: 16px;
+  }
+  
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    
+    .tag-chip {
+      font-size: 0.8rem;
+      background-color: #f8f9fa;
+      color: #495057;
+    }
+  }
+}
+
+.lyrics-section {
+  .generation-controls {
+    margin-bottom: 32px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      align-items: end;
+      
+      .generate-btn {
+        height: 56px;
+        font-weight: 600;
+        text-transform: none;
+        border-radius: 12px;
+      }
+    }
+  }
+  
+  .generated-lyrics {
+    display: grid;
+    gap: 24px;
+  }
+  
+  .lyrics-card {
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    
+    .lyrics-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      
+      .lyrics-info {
+        h3 {
+          margin: 0 0 4px 0;
+          font-size: 1.3rem;
+          font-weight: 600;
+          color: #2c3e50;
+        }
+        
+        p {
+          margin: 0;
+          color: #7f8c8d;
+          font-size: 0.9rem;
+        }
+      }
+      
+      .lyrics-meta {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+        
+        .mood-chip {
+          background-color: #e3f2fd;
+          color: #1976d2;
+        }
+        
+        .generated-date {
+          font-size: 0.8rem;
+          color: #95a5a6;
+        }
+      }
+    }
+    
+    .lyrics-content {
+      margin-bottom: 16px;
+      
+      .verse {
+        margin-bottom: 16px;
+        
+        p {
+          margin: 0;
+          line-height: 1.8;
+          color: #2c3e50;
+          font-style: italic;
+        }
+      }
+      
+      .chorus {
+        background-color: #f8f9fa;
+        padding: 16px;
+        border-radius: 8px;
+        border-left: 4px solid #667eea;
+        
+        h4 {
+          margin: 0 0 8px 0;
+          font-size: 1rem;
+          color: #667eea;
+          font-weight: 600;
+        }
+        
+        p {
+          margin: 0;
+          line-height: 1.8;
+          color: #2c3e50;
+          font-weight: 500;
+        }
+      }
+    }
+    
+    .themes {
+      h4 {
+        margin: 0 0 8px 0;
+        font-size: 0.9rem;
+        color: #7f8c8d;
+        font-weight: 600;
+      }
+      
+      .theme-chip {
+        background-color: #e8f5e8;
+        color: #2e7d32;
+        font-size: 0.8rem;
+      }
+    }
+  }
+}
+
+.top-tunes-section {
+  .tunes-header {
+    margin-bottom: 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  
+  .tunes-list {
+    display: grid;
+    gap: 16px;
+  }
+  
+  .tune-card {
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    }
+    
+    .tune-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      
+      .tune-info {
+        flex: 1;
+        
+        h3 {
+          margin: 0 0 4px 0;
+          font-size: 1.1rem;
+          font-weight: 600;
+          color: #2c3e50;
+        }
+        
+        p {
+          margin: 0 0 8px 0;
+          color: #7f8c8d;
+          font-size: 0.9rem;
+        }
+        
+        .tune-meta {
+          display: flex;
+          gap: 16px;
+          
+          .popularity {
+            font-size: 0.8rem;
+            color: #27ae60;
+            font-weight: 600;
+          }
+          
+          .release-date {
+            font-size: 0.8rem;
+            color: #95a5a6;
+          }
+        }
+      }
+      
+      .tune-stats {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+        min-width: 120px;
+        
+        .trend-indicator {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+          font-size: 0.9rem;
+          font-weight: 600;
+          
+          mat-icon {
+            font-size: 18px;
+            width: 18px;
+            height: 18px;
+          }
+        }
+        
+        .popularity-bar {
+          width: 100px;
+        }
+      }
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .header-section {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+    
+    .header-content h1 {
+      font-size: 2rem;
+    }
+  }
+  
+  .recommendations-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .controls-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .tune-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+
+// Animations
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.recommendation-card, .lyrics-card, .tune-card {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.recommendation-card:nth-child(1) { animation-delay: 0.1s; }
+.recommendation-card:nth-child(2) { animation-delay: 0.2s; }
+.recommendation-card:nth-child(3) { animation-delay: 0.3s; }
+.recommendation-card:nth-child(4) { animation-delay: 0.4s; }

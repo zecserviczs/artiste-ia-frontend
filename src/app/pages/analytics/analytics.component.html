@@ -1,0 +1,204 @@
+<div class="analytics-container">
+  <!-- Header Section -->
+  <div class="header-section">
+    <div class="header-content">
+      <h1>
+        <mat-icon class="analytics-icon">analytics</mat-icon>
+        Analytics & Insights
+      </h1>
+      <p>Analysez les performances de vos artistes et campagnes</p>
+    </div>
+  </div>
+
+  <!-- Key Metrics -->
+  <div class="metrics-grid">
+    <mat-card *ngFor="let metric of performanceMetrics" class="metric-card">
+      <mat-card-content>
+        <div class="metric-content">
+          <div class="metric-icon">
+            <mat-icon [style.color]="getTrendColor(metric.trend)">
+              {{ getTrendIcon(metric.trend) }}
+            </mat-icon>
+          </div>
+          <div class="metric-info">
+            <h3>{{ metric.value }}</h3>
+            <p>{{ metric.label }}</p>
+            <span class="growth" [style.color]="getTrendColor(metric.trend)">
+              {{ metric.growth }}
+            </span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Analytics Tabs -->
+  <mat-tab-group [(selectedIndex)]="selectedTab" class="analytics-tabs">
+    
+    <!-- Performance Overview -->
+    <mat-tab label="Performance">
+      <div class="tab-content">
+        <div class="performance-grid">
+          
+          <!-- Top Artists -->
+          <mat-card class="performance-card">
+            <mat-card-header>
+              <mat-card-title>
+                <mat-icon>star</mat-icon>
+                Top Artistes
+              </mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <mat-list>
+                <mat-list-item *ngFor="let artist of topArtists" class="artist-item">
+                  <div class="artist-info">
+                    <h4>{{ artist.name }}</h4>
+                    <p>{{ formatCurrency(artist.revenue) }} • {{ artist.engagement }}% engagement</p>
+                  </div>
+                  <div class="artist-growth">
+                    <span class="growth-value" [style.color]="artist.growth > 10 ? 'green' : 'orange'">
+                      +{{ artist.growth }}%
+                    </span>
+                  </div>
+                </mat-list-item>
+              </mat-list>
+            </mat-card-content>
+          </mat-card>
+
+          <!-- Genre Performance -->
+          <mat-card class="performance-card">
+            <mat-card-header>
+              <mat-card-title>
+                <mat-icon>music_note</mat-icon>
+                Performance par Genre
+              </mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="genre-list">
+                <div *ngFor="let genre of genrePerformance" class="genre-item">
+                  <div class="genre-info">
+                    <h4>{{ genre.genre }}</h4>
+                    <p>{{ formatCurrency(genre.revenue) }}</p>
+                  </div>
+                  <div class="genre-progress">
+                    <div class="progress-header">
+                      <span>{{ genre.percentage }}%</span>
+                    </div>
+                    <mat-progress-bar 
+                      mode="determinate" 
+                      [value]="genre.percentage"
+                      color="primary">
+                    </mat-progress-bar>
+                  </div>
+                </div>
+              </div>
+            </mat-card-content>
+          </mat-card>
+
+        </div>
+      </div>
+    </mat-tab>
+
+    <!-- Campaign Analytics -->
+    <mat-tab label="Campagnes">
+      <div class="tab-content">
+        <div class="campaigns-analytics">
+          
+          <!-- Campaign Performance -->
+          <mat-card class="campaigns-card">
+            <mat-card-header>
+              <mat-card-title>
+                <mat-icon>campaign</mat-icon>
+                Performance des Campagnes
+              </mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="campaigns-list">
+                <div *ngFor="let campaign of campaignPerformance" class="campaign-item">
+                  <div class="campaign-info">
+                    <h4>{{ campaign.name }}</h4>
+                    <p>{{ campaign.brand }} • {{ campaign.artist }}</p>
+                  </div>
+                  <div class="campaign-metrics">
+                    <div class="roi-metric">
+                      <span class="roi-label">ROI</span>
+                      <span class="roi-value">{{ campaign.roi }}%</span>
+                    </div>
+                    <mat-chip [color]="getStatusColor(campaign.status)" selected>
+                      {{ campaign.status | titlecase }}
+                    </mat-chip>
+                  </div>
+                </div>
+              </div>
+            </mat-card-content>
+          </mat-card>
+
+          <!-- Revenue Chart Placeholder -->
+          <mat-card class="chart-card">
+            <mat-card-header>
+              <mat-card-title>
+                <mat-icon>show_chart</mat-icon>
+                Évolution des Revenus
+              </mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="chart-placeholder">
+                <mat-icon>bar_chart</mat-icon>
+                <h3>Graphique des Revenus</h3>
+                <p>Intégration Chart.js à venir</p>
+              </div>
+            </mat-card-content>
+          </mat-card>
+
+        </div>
+      </div>
+    </mat-tab>
+
+    <!-- AI Insights -->
+    <mat-tab label="Insights IA">
+      <div class="tab-content">
+        <div class="ai-insights">
+          
+          <!-- AI Recommendations -->
+          <mat-card class="insights-card">
+            <mat-card-header>
+              <mat-card-title>
+                <mat-icon>psychology</mat-icon>
+                Recommandations IA
+              </mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="insights-list">
+                <div class="insight-item">
+                  <mat-icon class="insight-icon">trending_up</mat-icon>
+                  <div class="insight-content">
+                    <h4>Opportunité de Croissance</h4>
+                    <p>Le genre "Synthwave" montre une croissance de 35% cette semaine. Recommandation: créer du contenu pour Jordan Smith.</p>
+                  </div>
+                </div>
+                
+                <div class="insight-item">
+                  <mat-icon class="insight-icon">campaign</mat-icon>
+                  <div class="insight-content">
+                    <h4>Nouvelle Marque Compatible</h4>
+                    <p>Spotify recherche des artistes pour une campagne de 3 mois. Compatibilité élevée avec Maya Chen.</p>
+                  </div>
+                </div>
+                
+                <div class="insight-item">
+                  <mat-icon class="insight-icon">schedule</mat-icon>
+                  <div class="insight-content">
+                    <h4>Optimisation Temporelle</h4>
+                    <p>Les campagnes lancées le mardi ont 23% plus d'engagement. Recommandation: programmer les lancements.</p>
+                  </div>
+                </div>
+              </div>
+            </mat-card-content>
+          </mat-card>
+
+        </div>
+      </div>
+    </mat-tab>
+
+  </mat-tab-group>
+</div>
